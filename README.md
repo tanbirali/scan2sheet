@@ -1,36 +1,86 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## 📄 Scan2Sheet: OCR Automation Studio
 
-## Getting Started
+Scan2Sheet is a mobile-first Next.js application designed to automate data extraction from medical patient screenshots directly into Google Sheets. Using browser-side OCR (Tesseract.js), it bypasses server timeouts and provides a real-time editable preview before final synchronization.
 
-First, run the development server:
+### 🚀 Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Multi-Image Processing: Upload or take photos of multiple screenshots at once.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Client-Side OCR: High-speed text extraction using Tesseract.js.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Intelligent Parsing: Custom Regex to extract Patient Name, ID, and Episode ID.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Duplicate Detection: Checks for existing IDs in the current session and the Google Sheet.
 
-## Learn More
+Mobile Optimized: Touch-friendly UI with progress tracking and haptic-style feedback.
 
-To learn more about Next.js, take a look at the following resources:
+### 🛠️ Tech Stack
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Framework: Next.js 16 (App Router)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Language: TypeScript
 
-## Deploy on Vercel
+Styling: Tailwind CSS + Lucide Icons
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+OCR: Tesseract.js
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Backend: Google Sheets API (via Googleapis)
+
+Hosting: Vercel (Serverless)
+
+### ⚙️ Setup & Installation
+
+#### 1. Clone & Install
+
+Bash
+git clone <your-repo-url>
+cd scan2sheet
+npm install
+
+#### 2. Google Cloud Setup
+
+Create a project in the Google Cloud Console.
+
+Enable Google Sheets API.
+
+Create a Service Account and download the JSON Key.
+
+Crucial: Open your Google Sheet and "Share" it with the client_email found in your JSON key as an Editor.
+
+#### 3. Environment Variables (.env.local)
+
+Create a file in the root directory and add:
+
+Code snippet
+
+# The ID from your Sheet URL: /d/SPREADSHEET_ID/edit
+
+SPREADSHEET_ID=your_id_here
+
+# From your Service Account JSON
+
+GOOGLE_SHEETS_CLIENT_EMAIL=your-service-account@project.iam.gserviceaccount.com
+
+# The entire Private Key string (include the quotes)
+
+GOOGLE_SHEETS_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\nYourKey...\n-----END PRIVATE KEY-----\n"
+
+### ☁️ Deploying to Vercel
+
+Connect your GitHub repository to Vercel.
+
+Add the three environment variables above in Project Settings > Environment Variables.
+
+Note: When pasting the PRIVATE_KEY into Vercel, do not include the surrounding double quotes, but keep the \n characters intact.
+
+### 📁 Folder Structure
+
+/app/page.tsx: The main mobile-first UI and OCR logic.
+
+/app/actions/sheet.ts: Secure Server Action for Google Sheets communication.
+
+/public: Static assets and Tesseract worker files.
+
+### 📝 License
+
+MIT - Feel free to use this for personal or professional automation.
